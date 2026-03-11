@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Generador de contraseñas aleatorias y seguras. Personaliza la longitud, tipos de caracteres y mide la fortaleza de tu contraseña." />
+  <title>Generador de Contraseñas Seguras</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="icon" href="assets/img/padlock.ico" />
+
+</head>
+
+<body>
+  <main class="main-container">
+    <header class="app-header">
+      <h1 class="app-title">🔐 Generador de Contraseñas</h1>
+      <p class="app-subtitle">Crea contraseñas seguras al instante</p>
+    </header>
+
+    <section class="password-section" aria-label="Contraseña generada">
+      <div class="password-display-wrapper">
+        <input type="password" id="password-output" class="password-output" readonly
+          placeholder="Tu contraseña aparecerá aquí" aria-label="Contraseña generada" />
+        <button type="button" id="toggle-visibility" class="btn-icon" aria-label="Mostrar u ocultar contraseña"
+          title="Mostrar / Ocultar">
+          <span id="eye-icon" aria-hidden="true">👁️</span>
+        </button>
+      </div>
+
+      <div class="password-actions">
+        <button type="button" id="btn-copy" class="btn btn-secondary" aria-label="Copiar contraseña al portapapeles">
+          <span id="copy-label">Copiar</span>
+        </button>
+        <button type="button" id="btn-generate" class="btn btn-primary" aria-label="Generar nueva contraseña">
+          Generar
+        </button>
+      </div>
+
+      <!-- Indicador de fortaleza -->
+      <div class="strength-wrapper" aria-live="polite" aria-label="Fortaleza de la contraseña">
+        <div class="strength-bars" id="strength-bars" aria-hidden="true">
+          <span class="strength-bar" id="bar-1"></span>
+          <span class="strength-bar" id="bar-2"></span>
+          <span class="strength-bar" id="bar-3"></span>
+          <span class="strength-bar" id="bar-4"></span>
+        </div>
+        <span class="strength-label" id="strength-label">—</span>
+      </div>
+
+      <!-- Notificación visual de copiado -->
+      <div class="toast" id="toast" aria-live="polite"></div>
+    </section>
+
+    <section class="options-section" aria-label="Opciones de configuración">
+      <form id="options-form" novalidate>
+        <!-- Longitud -->
+        <div class="option-group">
+          <label class="option-label" for="length-slider">
+            Longitud: <span id="length-value" class="option-value">16</span> caracteres
+          </label>
+          <input type="range" id="length-slider" class="slider" min="4" max="64" value="16" aria-valuemin="4"
+            aria-valuemax="64" aria-valuenow="16" aria-label="Longitud de la contraseña" />
+          <div class="slider-labels">
+            <span>4</span>
+            <span>64</span>
+          </div>
+        </div>
+
+        <!-- Tipos de caracteres -->
+        <fieldset class="option-fieldset">
+          <legend class="fieldset-legend">Tipos de caracteres</legend>
+
+          <label class="toggle-label" for="chk-uppercase">
+            <span class="toggle-text">
+              <span class="toggle-name">Mayúsculas</span>
+              <span class="toggle-example">A B C …</span>
+            </span>
+            <div class="toggle-switch">
+              <input type="checkbox" id="chk-uppercase" class="toggle-input" checked />
+              <span class="toggle-slider" aria-hidden="true"></span>
+            </div>
+          </label>
+
+          <label class="toggle-label" for="chk-lowercase">
+            <span class="toggle-text">
+              <span class="toggle-name">Minúsculas</span>
+              <span class="toggle-example">a b c …</span>
+            </span>
+            <div class="toggle-switch">
+              <input type="checkbox" id="chk-lowercase" class="toggle-input" checked />
+              <span class="toggle-slider" aria-hidden="true"></span>
+            </div>
+          </label>
+
+          <label class="toggle-label" for="chk-numbers">
+            <span class="toggle-text">
+              <span class="toggle-name">Números</span>
+              <span class="toggle-example">0 1 2 …</span>
+            </span>
+            <div class="toggle-switch">
+              <input type="checkbox" id="chk-numbers" class="toggle-input" checked />
+              <span class="toggle-slider" aria-hidden="true"></span>
+            </div>
+          </label>
+
+          <label class="toggle-label" for="chk-symbols">
+            <span class="toggle-text">
+              <span class="toggle-name">Caracteres especiales</span>
+              <span class="toggle-example">! @ # …</span>
+            </span>
+            <div class="toggle-switch">
+              <input type="checkbox" id="chk-symbols" class="toggle-input" checked />
+              <span class="toggle-slider" aria-hidden="true"></span>
+            </div>
+          </label>
+        </fieldset>
+
+        <!-- Advertencia si no hay opciones seleccionadas -->
+        <p class="warning-msg" id="warning-msg" hidden>
+          ⚠️ Debes seleccionar al menos un tipo de carácter.
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <script src="assets/js/app.js"></script>
+</body>
+
+</html>
